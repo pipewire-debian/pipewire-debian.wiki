@@ -29,7 +29,7 @@ This type of issue already had been reported. see [here](https://github.com/pipe
 
 
 
-# Uninstallation Related Problems
+## Uninstallation Related Problems
 
 If PipeWire was installed by default on your system, There are no way to completely remove it, because other packages may have dependency 
 on PipeWire, You can only downgrade PipeWire to the system default version in that case. If you are forcefully want to remove you may see involvements
@@ -40,8 +40,15 @@ available on `ppa-purge` on the internet, Please search. `ppa-purge` program is 
 available officially, They can install from this PPA also. The installation process follow the same as pipewire, Please see [installation](https://pipewire-debian.github.io/pipewire-debian/#2-install-pipewire-or-blueman-git) Section.
 
 
+## If some java application can't produce sound you might need to below fix
 
-
+   for more see [#65](https://github.com/pipewire-debian/pipewire-debian/issues/65)            
+   However `/etc/alsa/conf.d` is a symlink to `/usr/share/alsa/alsa.conf.d`            
+   If some one made changes, at `/etc/alsa/conf.d` it will change at `/usr/share/alsa/alsa.conf.d`            
+   However if something wrong with configs, the default can be found at ` /usr/share/doc/pipewire/examples/alsa.conf.d`            
+   need to be coppied to `/usr/share/alsa/alsa.conf.d` or `/etc/alsa/conf.d`. The later is possible when you already made            
+   changes at system level.            
+            
 
 ## If there is no sound comming from your headset/speaker
 
