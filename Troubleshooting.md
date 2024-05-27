@@ -58,15 +58,23 @@ available officially, They can install from this PPA also. The installation proc
 
 **Step 2 :-** 
 
-&nbsp;&nbsp;&nbsp;&nbsp;  **a)** Then check whether there is any error or warning on running PW services.
+&nbsp;&nbsp;&nbsp;&nbsp;  **a)** It is also possible you have to reload user-daemon
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  `systemctl --user status pipewire{,-pulse}.{socket,service} pipewire-media-session.service`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  `systemctl --user daemon-reload`
 
-&nbsp;&nbsp;&nbsp;&nbsp;  **b)** If there is any error or warning, restart whole pipwire Services.
+&nbsp;&nbsp;&nbsp;&nbsp;  **b)** Then check whether there is any error or warning on running PW services.
 
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  `systemctl --user restart pipewire{,-pulse}.{socket,service} pipewire-media-session.service`
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  `systemctl --user status pipewire{,-pulse}.{socket,service} filter-chain.service wireplumber.service`
 
-&nbsp;&nbsp;&nbsp;&nbsp;  **c)** If solved stop here.
+&nbsp;&nbsp;&nbsp;&nbsp;  **c)** If there is any error or warning, restart whole pipwire Services.
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  `systemctl --user restart pipewire{,-pulse}.{socket,service} filter-chain.service wireplumber.service`
+
+&nbsp;&nbsp;&nbsp;&nbsp;  **c)** If still not working something you have to delete the local wireplumber state file
+
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  `rm -rf ~/.local/state/{pipewire,wireplumber}`
+
+&nbsp;&nbsp;&nbsp;&nbsp;  **d)** If solved stop here.
 
 **Step 3 :-** 
 
@@ -79,6 +87,7 @@ available officially, They can install from this PPA also. The installation proc
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;  `systemctl restart bluetooth.service`
 
 &nbsp;&nbsp;&nbsp;&nbsp;  **c)** If solved stop here.  
+
 &nbsp;&nbsp;&nbsp;&nbsp;  **d)** Otherwise go to **step 2**     
 
 
